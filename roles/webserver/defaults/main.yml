@@ -1,0 +1,4 @@
+---
+# defaults file for roles/webserver
+nginx_port: 80
+nginx_user: webuser

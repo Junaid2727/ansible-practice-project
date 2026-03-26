@@ -1,0 +1,24 @@
+---
+- name: My First Playbook
+  hosts: webservers
+  become: true
+
+  tasks:
+    - name: Update apt packages
+      apt:
+        update_cache: yes
+
+    - name: Install nginx
+      apt:
+        name: nginx
+        state: present
+
+    - name: Start and enable nginx
+      service:
+        name: nginx
+        state: started
+        enabled: yes
+
+    - name: Print success message
+      debug:
+        msg: "Nginx installed and running successfully!"

@@ -1,0 +1,33 @@
+---
+- name: Handlers and Notify Practice
+  hosts: webservers
+  become: true
+
+  tasks:
+    - name: Install nginx
+      apt:
+        name: nginx
+        state: present
+
+    - name: Copy nginx config
+      copy:
+        content: |
+          server {
+              listen 8080;
+              server_name localhost;
+              location / {
+                  return 200 'Hello from Ansible!';
+              }
+          }
+        dest: /etc/nginx/sites-available/default
+      notify: Restart Nginx
+
+    - name: Print message
+      debug:
+        msg: "Config copied — nginx will restart only if config changed!"
+
+  handlers:
+    - name: Restart Nginx
+      service:
+        name: nginx
+        state: restarted

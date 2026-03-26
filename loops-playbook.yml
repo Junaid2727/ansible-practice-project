@@ -1,0 +1,34 @@
+---
+- name: Loops and Conditions Practice
+  hosts: webservers
+  become: true
+
+  vars:
+    packages:
+      - git
+      - curl
+      - vim
+    create_user: true
+
+  tasks:
+    - name: Install multiple packages using loop
+      apt:
+        name: "{{ item }}"
+        state: present
+      loop: "{{ packages }}"
+
+    - name: Create user only if create_user is true
+      user:
+        name: loopuser
+        state: present
+      when: create_user == true
+
+    - name: Skip this task intentionally
+      debug:
+        msg: "This will be skipped!"
+      when: create_user == false
+
+    - name: Print each package name
+      debug:
+        msg: "Package {{ item }} is installed!"
+      loop: "{{ packages }}"

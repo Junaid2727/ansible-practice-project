@@ -1,0 +1,20 @@
+---
+- name: Ansible Vault Practice
+  hosts: webservers
+  become: true
+  vars_files:
+    - secrets.yml
+
+  tasks:
+    - name: Create app user from vault
+      user:
+        name: "{{ app_user }}"
+        state: present
+
+    - name: Print db password
+      debug:
+        msg: "DB Password is {{ db_password }}"
+
+    - name: Print api key
+      debug:
+        msg: "API Key is {{ api_key }}"

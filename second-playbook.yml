@@ -1,0 +1,29 @@
+---
+- name: User and File Management
+  hosts: webservers
+  become: true
+
+  vars:
+    new_user: devuser
+    file_path: /tmp/ansible-test.txt
+
+  tasks:
+    - name: Create a new user
+      user:
+        name: "{{ new_user }}"
+        state: present
+
+    - name: Create a file
+      file:
+        path: "{{ file_path }}"
+        state: touch
+        mode: '0644'
+
+    - name: Add content to file
+      copy:
+        content: "This file was created by Ansible!"
+        dest: "{{ file_path }}"
+
+    - name: Print file path
+      debug:
+        msg: "File created at {{ file_path }}"
